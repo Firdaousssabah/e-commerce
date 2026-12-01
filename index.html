@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>René Furterer Paris — Natural Care for Stronger Hair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar__inner">
+      <div class="top-bar__left">
+        <span class="top-bar__item">
+          <svg class="top-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+          Free delivery on orders over $50
+        </span>
+        <span class="top-bar__divider"></span>
+        <span class="top-bar__item">
+          <svg class="top-bar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+          </svg>
+          Natural beauty, naturally
+        </span>
+      </div>
+      <div class="top-bar__right">
+        <a href="#ritual" class="top-bar__item">Track Order</a>
+        <span class="top-bar__divider"></span>
+        <a href="#contact" class="top-bar__item">Help</a>
+        <span class="top-bar__divider"></span>
+        <button class="lang-btn" id="langToggle" aria-label="Change language">
+          <span id="langLabel">EN</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Glassmorphic Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="glass-nav" aria-label="Main navigation">
+        <div class="nav-top">
+          <!-- Search -->
+          <div class="search-box">
+            <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="11" cy="11" r="7.5" />
+              <line x1="20" y1="20" x2="16.4" y2="16.4" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-box__input"
+              placeholder="Search products..."
+              aria-label="Search products"
+            />
+          </div>
+
+          <!-- Brand Logo -->
+          <a href="#home" class="brand-logo" aria-label="René Furterer Paris Home">
+            <span class="brand-emblem" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span class="brand-text">
+              <span class="brand-text__top">RENÉ</span>
+              <span class="brand-text__main">FURTERER</span>
+              <span class="brand-text__sub">PARIS</span>
+            </span>
+          </a>
+
+          <!-- Right Action Buttons -->
+          <div class="nav-actions">
+            <button class="icon-circle-btn" aria-label="Account" id="accountBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4.5 20.5c1.6-3.7 4.4-5.5 7.5-5.5s5.9 1.8 7.5 5.5" />
+              </svg>
+            </button>
+            <button class="icon-circle-btn" aria-label="Wishlist" id="wishlistBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 20.5s-7.5-4.7-9.2-9C1.5 8.1 3.7 4.5 7.3 4.5c2 0 3.6 1 4.7 2.5 1.1-1.5 2.7-2.5 4.7-2.5 3.6 0 5.8 3.6 4.5 7-1.7 4.3-9.2 9-9.2 9z" />
+              </svg>
+              <span class="badge-count" id="wishCount">0</span>
+            </button>
+            <button class="icon-circle-btn" aria-label="Shopping Bag" id="cartOpenBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M6 8h12l1 12H5L6 8z" />
+                <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+              </svg>
+              <span class="badge-count" id="cartCount">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Nav Links Row -->
+        <ul class="nav-links">
+          <li class="nav-item">
+            <a href="#home" class="nav-link is-active">Home</a>
+          </li>
+          <li class="nav-item" id="shopMenuWrapper">
+            <button class="nav-link" id="shopMenuBtn" aria-expanded="false">
+              Shop
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            <!-- Mega Dropdown matching the photo -->
+            <div class="mega-dropdown" id="shopDropdown" role="menu">
+              <div class="mega-dropdown__col">
+                <div class="mega-dropdown__title">Shop by Category</div>
+                <ul class="mega-dropdown__list">
+                  <li>
+                    <a href="#collection" class="mega-dropdown__link" data-filter="Shampoos">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="8" y="6" width="8" height="15" rx="2" />
+                        <path d="M10 6V3h4v3" />
+                      </svg>
+                      Shampoos
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#collection" class="mega-dropdown__link" data-filter="Conditioners">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="7.5" y="7" width="9" height="14" rx="2.5" />
+                        <path d="M10 7V4h4v3" />
+                      </svg>
+                    Conditioners
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#collection" class="mega-dropdown__link" data-filter="Treatments">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M9 3h6l-1 4h-4L9 3z" />
+                        <path d="M7 10a5 5 0 0 1 10 0v8a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-8z" />
+                      </svg>
+                      Treatments
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#collection" class="mega-dropdown__link" data-filter="Masks & Care">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="5" y="9" width="14" height="11" rx="3" />
+                        <path d="M7 9V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />
+                      </svg>
+                      Masks &amp; Care
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#collection" class="mega-dropdown__link" data-filter="Styling">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M10 4h4v3l2 3v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10l2-3V4z" />
+                      </svg>
+                      Styling
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mega-dropdown__col">
+                <div class="mega-dropdown__title">Shop by Hair Type</div>
+                <ul class="mega-dropdown__list">
+                  <li>
+                    <a href="#collection" class="mega-dropdown__link" data-filter="Hair Loss">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 3C9 8 6.5 11.2 6.5 14.5a5.5 5.5 0 0 0 11 0C17.5 11.2 15 8 12 3z" />
+                      </svg>
+                      Hair Loss
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#collection" class="mega-dropdown__link" data-filter="Dry Hair">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 3.5c-3 4.5-5.5 7.5-5.5 11a5.5 5.5 0 0 0 11 0c0-3.5-2.5-6.5-5.5-11z" />
+                      </svg>
+                      Dry Hair
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#collection" class="mega-dropdown__link" data-filter="Oily Hair">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 4c-2.8 4-5 6.8-5 10a5 5 0 0 0 10 0c0-3.2-2.2-6-5-10z" />
+                      </svg>
+                      Oily Hair
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#collection" class="mega-dropdown__link" data-filter="Color-Treated Hair">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 20A7 7 0 0 1 10 6.5C15 5.5 17 4.5 19 2.5c1 2 1.8 4.2 1.8 7.5 0 5.5-4.3 10-8.8 10Z" />
+                      </svg>
+                      Color-Treated Hair
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#collection" class="mega-dropdown__link" data-filter="Sensitive Scalp">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 21s-7-3.5-7-10V5l7-2 7 2v6c0 6.5-7 10-7 10z" />
+                      </svg>
+                      Sensitive Scalp
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#collection" class="nav-link">
+              Collections
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#ritual" class="nav-link">
+              Hair Concerns
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#ritual" class="nav-link">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="#journal" class="nav-link">Journal</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero__bg">
+      <img
+        src="assets/hero-forticea.jpg"
+        alt="René Furterer Forticea Fortifying Shampoo surrounded by emerald leaves and water droplets"
+        class="hero__bg-img"
+        id="heroBgImg"
+      />
+    </div>
+    <div class="hero__overlay"></div>
+
+    <div class="container hero__content">
+      <div class="hero__eyebrow-row">
+        <span class="hero__eyebrow" id="heroEyebrow">RENÉ FURTERER</span>
+        <span class="hero__eyebrow-line"></span>
+      </div>
+
+      <h1 class="hero__title" id="heroTitle">
+        Natural Care<br />
+        for <em>Stronger Hair</em>
+      </h1>
+
+      <p class="hero__subtitle" id="heroSubtitle">
+        The power of plants. The science of hair care.
+      </p>
+
+      <a href="#collection" class="hero__cta">
+        Discover Our Collection
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </a>
+
+      <!-- Bottom-left Slider Controls -->
+      <div class="hero__controls">
+        <div class="hero__numbers">
+          <button class="hero__num is-active" data-slide="0">01</button>
+          <button class="hero__num" data-slide="1">02</button>
+          <button class="hero__num" data-slide="2">03</button>
+        </div>
+        <span class="hero__progress-line"></span>
+        <div class="hero__arrows">
+          <button class="hero__arrow-btn" id="prevSlideBtn" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button class="hero__arrow-btn" id="nextSlideBtn" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection Section -->
+  <section class="section" id="collection">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Botanical Formulations</div>
+          <h2 class="section-title">Signature <em>Hair Rituals</em></h2>
+        </div>
+        <div class="filter-pills" id="filterPills">
+          <button class="filter-pill is-active" data-filter="All">All</button>
+          <button class="filter-pill" data-filter="Shampoos">Shampoos</button>
+          <button class="filter-pill" data-filter="Conditioners">Conditioners</button>
+          <button class="filter-pill" data-filter="Treatments">Treatments</button>
+          <button class="filter-pill" data-filter="Masks & Care">Masks &amp; Care</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Botanical Philosophy Section (below cards) -->
+  <section class="section philosophy-section" id="ritual">
+    <div class="container philosophy-grid">
+      <div class="philosophy-media">
+        <img
+          src=".vscode/philosophy-oil.jpg"
+          alt="Hands pouring a drop of botanical essential oil"
+          class="philosophy-media__img"
+        />
+      </div>
+
+      <div class="philosophy-content" id="journal">
+        <div class="philosophy-eyebrow">OUR BOTANICAL PHILOSOPHY</div>
+        <h2 class="philosophy-title">
+          Beauty, rooted<br />
+          in <em>nature.</em>
+        </h2>
+        <p class="philosophy-text">
+          Inspired by the richness of plants, our approach celebrates the connection
+          between nature, care and the individual beauty of your hair.
+        </p>
+        <a href="#collection" class="philosophy-link">
+          DISCOVER OUR STORY
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="13 6 19 12 13 18" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Botanical Contact / Subscribe Section -->
+  <section class="subscribe-section" id="contact">
+    <div class="container subscribe-inner">
+      <div class="subscribe-eyebrow">A NOTE FROM NATURE</div>
+      <h2 class="subscribe-title">
+        Join our botanical <em>world.</em>
+      </h2>
+      <p class="subscribe-subtitle">
+        Receive thoughtful hair care inspiration and updates from our world.
+      </p>
+
+      <form class="subscribe-form" id="subscribeForm">
+        <input
+          type="email"
+          id="subscribeEmail"
+          class="subscribe-input"
+          placeholder="Your email address"
+          required
+          aria-label="Your email address"
+        />
+        <button type="submit" class="subscribe-btn">
+          SUBSCRIBE
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="8 7 17 7 17 16" />
+          </svg>
+        </button>
+      </form>
+
+      <p class="subscribe-note" id="subscribeNote">
+        By subscribing, you agree to receive our updates.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand-logo" style="margin-bottom: 16px;">
+            <span class="brand-emblem" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span class="brand-text">
+              <span class="brand-text__top">RENÉ</span>
+              <span class="brand-text__main">FURTERER</span>
+              <span class="brand-text__sub">PARIS</span>
+            </span>
+          </a>
+          <p style="color: var(--text-muted); font-size: 13px; max-width: 280px; margin-top: 12px;">
+            Luxury botanical hair care crafted in France. The power of plants, the science of hair care.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#collection">Forticea Collection</a></li>
+            <li><a href="#collection">Triphasic Anti-Hair Loss</a></li>
+            <li><a href="#collection">Karité Hydration</a></li>
+            <li><a href="#collection">Okara Color Care</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Maison</h4>
+          <ul>
+            <li><a href="#ritual">Our Botanical Heritage</a></li>
+            <li><a href="#ritual">Scalp Diagnosis</a></li>
+            <li><a href="#journal">Botanical Journal</a></li>
+            <li><a href="#contact">Paris Hair Spa</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Client Care</h4>
+          <ul>
+            <li><a href="#contact">Track Your Order</a></li>
+            <li><a href="#contact">Complimentary Shipping</a></li>
+            <li><a href="#contact">Returns &amp; Exchanges</a></li>
+            <li><a href="mailto:bonjour@renefurterer.paris">bonjour@renefurterer.paris</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 René Furterer Paris. All rights reserved.</span>
+        <span>Natural beauty, naturally.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawers & Account Modal -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Wishlist Drawer -->
+  <aside class="cart-drawer" id="wishlistDrawer" aria-label="Wishlist">
+    <div class="cart-drawer__header">
+      <h3>Your Wishlist</h3>
+      <button class="drawer-close-btn" id="wishlistCloseBtn" aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="cart-drawer__items" id="wishlistItems">
+      <p style="color: var(--text-muted); font-size: 13.5px;">No saved rituals yet.</p>
+    </div>
+    <div class="cart-drawer__footer">
+      <button class="checkout-btn" id="moveAllToBagBtn">Add All to Bag</button>
+    </div>
+  </aside>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="cart-drawer__header">
+      <h3>Your Bag</h3>
+      <button class="drawer-close-btn" id="cartCloseBtn" aria-label="Close bag">✕</button>
+    </div>
+    <div class="shipping-bar" id="shippingBar">
+      <span id="shippingText">Add $50.00 more for complimentary delivery</span>
+      <div class="shipping-bar__track"><div class="shipping-bar__fill" id="shippingFill"></div></div>
+    </div>
+    <div class="cart-drawer__items" id="cartItems">
+      <p style="color: var(--text-muted); font-size: 13.5px;">Your bag is currently empty.</p>
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal" style="color: var(--gold-light);">$0.00</strong>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+      <p class="checkout-feedback" id="checkoutFeedback"></p>
+    </div>
+  </aside>
+
+  <!-- Account Modal -->
+  <div class="account-modal" id="accountModal" role="dialog" aria-modal="true" aria-label="Account">
+    <div class="account-modal__header">
+      <div>
+        <div class="subscribe-eyebrow" style="margin-bottom: 4px;">MAISON RENÉ FURTERER</div>
+        <h3 id="accountTitle">Welcome Back</h3>
+      </div>
+      <button class="drawer-close-btn" id="accountCloseBtn" aria-label="Close account">✕</button>
+    </div>
+
+    <div class="account-tabs" id="accountTabs">
+      <button type="button" class="account-tab is-active" data-auth-tab="signin">Sign In</button>
+      <button type="button" class="account-tab" data-auth-tab="signup">Create Account</button>
+    </div>
+
+    <form class="account-form" id="accountForm">
+      <label class="account-label" id="accNameField" hidden>
+        Full Name
+        <input type="text" id="accName" class="account-input" placeholder="Amine El Amrani" />
+      </label>
+      <label class="account-label">
+        Email Address
+        <input type="email" id="accEmail" class="account-input" placeholder="you@example.com" required />
+      </label>
+      <label class="account-label">
+        Password
+        <input type="password" id="accPass" class="account-input" placeholder="••••••••" minlength="4" required />
+      </label>
+      <p class="account-error" id="accountError"></p>
+      <button type="submit" class="checkout-btn" id="accountSubmitBtn" style="margin-top: 4px;">Sign In</button>
+    </form>
+
+    <div class="account-profile" id="accountProfile" hidden>
+      <div class="account-profile__card">
+        <div class="account-avatar" id="accAvatar">A</div>
+        <div>
+          <div class="account-profile__name" id="accDisplayName">Member</div>
+          <div class="account-profile__email" id="accDisplayEmail">member@example.com</div>
+        </div>
+      </div>
+      <div class="account-stats">
+        <div class="account-stat">
+          <span id="accWishStat">0</span>
+          <small>Wishlist</small>
+        </div>
+        <div class="account-stat">
+          <span id="accBagStat">0</span>
+          <small>In Bag</small>
+        </div>
+        <div class="account-stat">
+          <span id="accOrdersStat">0</span>
+          <small>Orders</small>
+        </div>
+      </div>
+      <div class="account-orders" id="accountOrders"></div>
+      <button class="add-btn" id="signOutBtn" style="width: 100%; padding: 11px;">Sign Out</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
