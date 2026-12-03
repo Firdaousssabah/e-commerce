@@ -22,7 +22,7 @@
             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
           </svg>
-          Free delivery on orders over $50
+          <span data-i18n="free_delivery">Free delivery on orders over 500 MAD</span>
         </span>
         <span class="top-bar__divider"></span>
         <span class="top-bar__item">
@@ -37,12 +37,26 @@
         <span class="top-bar__divider"></span>
         <a href="#contact" class="top-bar__item">Help</a>
         <span class="top-bar__divider"></span>
-        <button class="lang-btn" id="langToggle" aria-label="Change language">
-          <span id="langLabel">EN</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </button>
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn" id="langToggle" aria-label="Change language" aria-haspopup="menu" aria-expanded="false">
+            <span class="lang-flag lang-flag--en" id="langFlag" aria-hidden="true"></span>
+            <span id="langLabel">EN</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="menu">
+            <button type="button" class="lang-option is-active" data-lang="en" role="menuitem">
+              <span class="lang-flag lang-flag--en" aria-hidden="true"></span><span>English</span><small>EN</small>
+            </button>
+            <button type="button" class="lang-option" data-lang="fr" role="menuitem">
+              <span class="lang-flag lang-flag--fr" aria-hidden="true"></span><span>Français</span><small>FR</small>
+            </button>
+            <button type="button" class="lang-option" data-lang="ar" role="menuitem">
+              <span class="lang-flag lang-flag--ar" aria-hidden="true"></span><span>العربية</span><small>AR</small>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -332,21 +346,22 @@
           src=".vscode/philosophy-oil.jpg"
           alt="Hands pouring a drop of botanical essential oil"
           class="philosophy-media__img"
+          data-i18n-alt="philosophy_image_alt"
         />
       </div>
 
       <div class="philosophy-content" id="journal">
-        <div class="philosophy-eyebrow">OUR BOTANICAL PHILOSOPHY</div>
-        <h2 class="philosophy-title">
+        <div class="philosophy-eyebrow" data-i18n="botanical_philosophy">OUR BOTANICAL PHILOSOPHY</div>
+        <h2 class="philosophy-title" data-i18n-html="beauty_nature">
           Beauty, rooted<br />
           in <em>nature.</em>
         </h2>
-        <p class="philosophy-text">
+        <p class="philosophy-text" data-i18n="philosophy_text">
           Inspired by the richness of plants, our approach celebrates the connection
           between nature, care and the individual beauty of your hair.
         </p>
         <a href="#collection" class="philosophy-link">
-          DISCOVER OUR STORY
+          <span data-i18n="discover_story">DISCOVER OUR STORY</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="13 6 19 12 13 18" />
@@ -359,11 +374,11 @@
   <!-- Botanical Contact / Subscribe Section -->
   <section class="subscribe-section" id="contact">
     <div class="container subscribe-inner">
-      <div class="subscribe-eyebrow">A NOTE FROM NATURE</div>
-      <h2 class="subscribe-title">
+      <div class="subscribe-eyebrow" data-i18n="nature_note">A NOTE FROM NATURE</div>
+      <h2 class="subscribe-title" data-i18n-html="join_world">
         Join our botanical <em>world.</em>
       </h2>
-      <p class="subscribe-subtitle">
+      <p class="subscribe-subtitle" data-i18n="subscribe_subtitle">
         Receive thoughtful hair care inspiration and updates from our world.
       </p>
 
@@ -373,11 +388,13 @@
           id="subscribeEmail"
           class="subscribe-input"
           placeholder="Your email address"
+          data-i18n-placeholder="email_address"
+          data-i18n-aria-label="email_address"
           required
           aria-label="Your email address"
         />
         <button type="submit" class="subscribe-btn">
-          SUBSCRIBE
+          <span data-i18n="subscribe">SUBSCRIBE</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
             <line x1="7" y1="17" x2="17" y2="7" />
             <polyline points="8 7 17 7 17 16" />
@@ -385,7 +402,7 @@
         </button>
       </form>
 
-      <p class="subscribe-note" id="subscribeNote">
+      <p class="subscribe-note" id="subscribeNote" data-i18n="subscribe_note">
         By subscribing, you agree to receive our updates.
       </p>
     </div>
@@ -406,45 +423,59 @@
               <span class="brand-text__sub">PARIS</span>
             </span>
           </a>
-          <p style="color: var(--text-muted); font-size: 13px; max-width: 280px; margin-top: 12px;">
+          <p style="color: var(--text-muted); font-size: 13px; max-width: 280px; margin-top: 12px;" data-i18n="footer_description">
             Luxury botanical hair care crafted in France. The power of plants, the science of hair care.
           </p>
         </div>
 
         <div class="footer-col">
-          <h4>Shop</h4>
+          <h4 data-i18n="shop">Shop</h4>
           <ul>
-            <li><a href="#collection">Forticea Collection</a></li>
-            <li><a href="#collection">Triphasic Anti-Hair Loss</a></li>
-            <li><a href="#collection">Karité Hydration</a></li>
-            <li><a href="#collection">Okara Color Care</a></li>
+            <li><a href="#collection" data-i18n="forticea_collection">Forticea Collection</a></li>
+            <li><a href="#collection" data-i18n="triphasic_collection">Triphasic Anti-Hair Loss</a></li>
+            <li><a href="#collection" data-i18n="karite_collection">Karité Hydration</a></li>
+            <li><a href="#collection" data-i18n="okara_collection">Okara Color Care</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Maison</h4>
+          <h4 data-i18n="maison">Maison</h4>
           <ul>
-            <li><a href="#ritual">Our Botanical Heritage</a></li>
-            <li><a href="#ritual">Scalp Diagnosis</a></li>
-            <li><a href="#journal">Botanical Journal</a></li>
-            <li><a href="#contact">Paris Hair Spa</a></li>
+            <li><a href="#ritual" data-i18n="botanical_heritage">Our Botanical Heritage</a></li>
+            <li><a href="#ritual" data-i18n="scalp_diagnosis">Scalp Diagnosis</a></li>
+            <li><a href="#journal" data-i18n="botanical_journal">Botanical Journal</a></li>
+            <li><a href="#contact" data-i18n="paris_spa">Paris Hair Spa</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Client Care</h4>
+          <h4 data-i18n="contact">Contact</h4>
           <ul>
-            <li><a href="#contact">Track Your Order</a></li>
-            <li><a href="#contact">Complimentary Shipping</a></li>
-            <li><a href="#contact">Returns &amp; Exchanges</a></li>
-            <li><a href="mailto:bonjour@renefurterer.paris">bonjour@renefurterer.paris</a></li>
+            <li>
+              <a href="https://wa.me/212789439399" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp" data-i18n-aria-label="contact_whatsapp">
+                <span data-i18n="whatsapp">WhatsApp</span>: <span dir="ltr">+212 789 439 399</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:sabahfirdaouss@gmail.com">
+                <span data-i18n="email_label">Email</span>: sabahfirdaouss@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/firdaouss_sabah/" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram" data-i18n-aria-label="follow_instagram">
+                <span data-i18n="instagram">Instagram</span>: @firdaouss_sabah
+              </a>
+            </li>
+            <li><a href="#contact" data-i18n="track_your_order">Track Your Order</a></li>
+            <li><a href="#contact" data-i18n="complimentary_shipping">Complimentary Shipping</a></li>
+            <li><a href="#contact" data-i18n="returns">Returns &amp; Exchanges</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 René Furterer Paris. All rights reserved.</span>
-        <span>Natural beauty, naturally.</span>
+        <span data-i18n="copyright">© 2026 René Furterer Paris. All rights reserved.</span>
+        <span data-i18n="natural_beauty">Natural beauty, naturally.</span>
       </div>
     </div>
   </footer>
@@ -473,7 +504,7 @@
       <button class="drawer-close-btn" id="cartCloseBtn" aria-label="Close bag">✕</button>
     </div>
     <div class="shipping-bar" id="shippingBar">
-      <span id="shippingText">Add $50.00 more for complimentary delivery</span>
+      <span id="shippingText">Add 500 MAD more for complimentary delivery</span>
       <div class="shipping-bar__track"><div class="shipping-bar__fill" id="shippingFill"></div></div>
     </div>
     <div class="cart-drawer__items" id="cartItems">
@@ -482,7 +513,7 @@
     <div class="cart-drawer__footer">
       <div class="cart-total-row">
         <span>Subtotal</span>
-        <strong id="cartSubtotal" style="color: var(--gold-light);">$0.00</strong>
+        <strong id="cartSubtotal" style="color: var(--gold-light);">0 MAD</strong>
       </div>
       <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
       <p class="checkout-feedback" id="checkoutFeedback"></p>

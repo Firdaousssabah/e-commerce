@@ -99,6 +99,13 @@ const PRODUCTS = [
   },
 ];
 
+const USD_TO_MAD = 10;
+const FREE_DELIVERY_THRESHOLD_USD = 50;
+
+function formatMad(usdAmount) {
+  return `${Math.round(usdAmount * USD_TO_MAD)} MAD`;
+}
+
 let currentSlide = 0;
 let activeFilter = 'All';
 let searchQuery = '';
@@ -106,9 +113,161 @@ const wishlist = new Set(JSON.parse(localStorage.getItem('rf_wishlist') || '[]')
 const cart = new Map(JSON.parse(localStorage.getItem('rf_cart') || '[]'));
 let currentUser = JSON.parse(localStorage.getItem('rf_user') || 'null');
 
+const LANGUAGES = {
+  en: {
+    flag: 'en', code: 'EN', name: 'English',
+    free_delivery: 'Free delivery on orders over 500 MAD',
+    natural_beauty: 'Natural beauty, naturally',
+    track_order: 'Track Order', help: 'Help', search: 'Search products...',
+    home: 'Home', shop: 'Shop', shop_category: 'Shop by Category', shop_hair_type: 'Shop by Hair Type',
+    shampoos: 'Shampoos', conditioners: 'Conditioners', treatments: 'Treatments', masks_care: 'Masks & Care', styling: 'Styling',
+    hair_loss: 'Hair Loss', dry_hair: 'Dry Hair', oily_hair: 'Oily Hair', color_hair: 'Color-Treated Hair', sensitive_scalp: 'Sensitive Scalp',
+    collections: 'Collections', hair_concerns: 'Hair Concerns', about: 'About', journal: 'Journal', contact: 'Contact',
+    discover_collection: 'Discover Our Collection', botanical_formulations: 'Botanical Formulations',
+    signature_hair_rituals: 'Signature <em>Hair Rituals</em>', all: 'All',
+    botanical_philosophy: 'OUR BOTANICAL PHILOSOPHY', beauty_nature: 'Beauty, rooted<br />in <em>nature.</em>',
+    philosophy_text: 'Inspired by the richness of plants, our approach celebrates the connection between nature, care and the individual beauty of your hair.',
+    philosophy_image_alt: 'Hands pouring a drop of botanical essential oil',
+    discover_story: 'DISCOVER OUR STORY', nature_note: 'A NOTE FROM NATURE',
+    join_world: 'Join our botanical <em>world.</em>', subscribe_subtitle: 'Receive thoughtful hair care inspiration and updates from our world.',
+    email_address: 'Your email address', subscribe: 'SUBSCRIBE', subscribe_note: 'By subscribing, you agree to receive our updates.',
+    footer_description: 'Luxury botanical hair care crafted in France. The power of plants, the science of hair care.',
+    forticea_collection: 'Forticea Collection', triphasic_collection: 'Triphasic Anti-Hair Loss', karite_collection: 'Karité Hydration', okara_collection: 'Okara Color Care',
+    maison: 'Maison', botanical_heritage: 'Our Botanical Heritage', scalp_diagnosis: 'Scalp Diagnosis', botanical_journal: 'Botanical Journal', paris_spa: 'Paris Hair Spa',
+    client_care: 'Client Care', track_your_order: 'Track Your Order', complimentary_shipping: 'Complimentary Shipping', returns: 'Returns & Exchanges',
+    whatsapp: 'WhatsApp', email_label: 'Email', instagram: 'Instagram',
+    contact_whatsapp: 'Contact us on WhatsApp', follow_instagram: 'Follow us on Instagram',
+    copyright: '© 2026 René Furterer Paris. All rights reserved.',
+    wishlist: 'Your Wishlist', add_all_bag: 'Add All to Bag', your_bag: 'Your Bag', subtotal: 'Subtotal', checkout: 'Proceed to Checkout',
+    welcome_back: 'Welcome Back', sign_in: 'Sign In', create_account: 'Create Account', full_name: 'Full Name', email_address: 'Email Address', password: 'Password',
+  },
+  fr: {
+    flag: 'fr', code: 'FR', name: 'Français',
+    free_delivery: 'Livraison gratuite dès 500 MAD d’achat',
+    natural_beauty: 'Beauté naturelle, naturellement',
+    track_order: 'Suivre la commande', help: 'Aide', search: 'Rechercher un produit...',
+    home: 'Accueil', shop: 'Boutique', shop_category: 'Acheter par catégorie', shop_hair_type: 'Acheter par type de cheveux',
+    shampoos: 'Shampooings', conditioners: 'Après-shampooings', treatments: 'Soins', masks_care: 'Masques & soins', styling: 'Coiffage',
+    hair_loss: 'Chute des cheveux', dry_hair: 'Cheveux secs', oily_hair: 'Cheveux gras', color_hair: 'Cheveux colorés', sensitive_scalp: 'Cuir chevelu sensible',
+    collections: 'Collections', hair_concerns: 'Problèmes capillaires', about: 'À propos', journal: 'Journal', contact: 'Contact',
+    discover_collection: 'Découvrir notre collection', botanical_formulations: 'Formules botaniques',
+    signature_hair_rituals: 'Rituels capillaires <em>signatures</em>', all: 'Tout',
+    botanical_philosophy: 'NOTRE PHILOSOPHIE BOTANIQUE', beauty_nature: 'La beauté, ancrée<br />dans <em>la nature.</em>',
+    philosophy_text: 'Inspirée par la richesse des plantes, notre approche célèbre le lien entre la nature, les soins et la beauté unique de vos cheveux.',
+    philosophy_image_alt: 'Des mains versant une goutte d’huile essentielle botanique',
+    discover_story: 'DÉCOUVRIR NOTRE HISTOIRE', nature_note: 'UNE NOTE DE LA NATURE',
+    join_world: 'Rejoignez notre <em>univers botanique.</em>', subscribe_subtitle: 'Recevez nos inspirations et nouveautés pour prendre soin de vos cheveux.',
+    email_address: 'Votre adresse e-mail', subscribe: 'S’ABONNER', subscribe_note: 'En vous abonnant, vous acceptez de recevoir nos actualités.',
+    footer_description: 'Soins capillaires botaniques luxueux élaborés en France. La puissance des plantes, la science des cheveux.',
+    forticea_collection: 'Collection Forticea', triphasic_collection: 'Triphasic Antichute', karite_collection: 'Hydratation Karité', okara_collection: 'Soin couleur Okara',
+    maison: 'Maison', botanical_heritage: 'Notre héritage botanique', scalp_diagnosis: 'Diagnostic du cuir chevelu', botanical_journal: 'Journal botanique', paris_spa: 'Institut capillaire Paris',
+    client_care: 'Service client', track_your_order: 'Suivre votre commande', complimentary_shipping: 'Livraison offerte', returns: 'Retours & échanges',
+    whatsapp: 'WhatsApp', email_label: 'E-mail', instagram: 'Instagram',
+    contact_whatsapp: 'Nous contacter sur WhatsApp', follow_instagram: 'Nous suivre sur Instagram',
+    copyright: '© 2026 René Furterer Paris. Tous droits réservés.',
+    wishlist: 'Vos favoris', add_all_bag: 'Tout ajouter au panier', your_bag: 'Votre panier', subtotal: 'Sous-total', checkout: 'Passer la commande',
+    welcome_back: 'Bon retour', sign_in: 'Se connecter', create_account: 'Créer un compte', full_name: 'Nom complet', email_address: 'Adresse e-mail', password: 'Mot de passe',
+  },
+  ar: {
+    flag: 'ar', code: 'AR', name: 'العربية',
+    free_delivery: 'توصيل مجاني للطلبات التي تزيد عن 500 درهم',
+    natural_beauty: 'جمال طبيعي، بطبيعته',
+    track_order: 'تتبع الطلب', help: 'المساعدة', search: 'البحث عن المنتجات...',
+    home: 'الرئيسية', shop: 'المتجر', shop_category: 'التسوق حسب الفئة', shop_hair_type: 'التسوق حسب نوع الشعر',
+    shampoos: 'شامبوهات', conditioners: 'بلسم', treatments: 'علاجات', masks_care: 'أقنعة وعناية', styling: 'تصفيف الشعر',
+    hair_loss: 'تساقط الشعر', dry_hair: 'شعر جاف', oily_hair: 'شعر دهني', color_hair: 'شعر مصبوغ', sensitive_scalp: 'فروة رأس حساسة',
+    collections: 'المجموعات', hair_concerns: 'مشاكل الشعر', about: 'من نحن', journal: 'المجلة', contact: 'اتصل بنا',
+    discover_collection: 'اكتشف مجموعتنا', botanical_formulations: 'تركيبات نباتية',
+    signature_hair_rituals: 'طقوس <em>العناية المميزة</em>', all: 'الكل',
+    botanical_philosophy: 'فلسفتنا النباتية', beauty_nature: 'الجمال متجذر<br />في <em>الطبيعة.</em>',
+    philosophy_text: 'إلهامنا من غنى النباتات، ويحتفل نهجنا بالصلة بين الطبيعة والعناية والجمال الفردي لشعرك.',
+    philosophy_image_alt: 'يدان تسكبان قطرة من الزيت العطري النباتي',
+    discover_story: 'اكتشف قصتنا', nature_note: 'رسالة من الطبيعة',
+    join_world: 'انضم إلى عالمنا <em>النباتي.</em>', subscribe_subtitle: 'احصل على نصائح للعناية بالشعر وآخر أخبار عالمنا.',
+    email_address: 'عنوان بريدك الإلكتروني', subscribe: 'اشترك', subscribe_note: 'بالاشتراك، توافق على استقبال تحديثاتنا.',
+    footer_description: 'عناية شعرية نباتية فاخرة مصنوعة في فرنسا. قوة النباتات، علم العناية بالشعر.',
+    forticea_collection: 'مجموعة Forticea', triphasic_collection: 'Triphasic ضد تساقط الشعر', karite_collection: 'ترطيب Karité', okara_collection: 'عناية Okara للون الشعر',
+    maison: 'الدار', botanical_heritage: 'تراثنا النباتي', scalp_diagnosis: 'تشخيص فروة الرأس', botanical_journal: 'المجلة النباتية', paris_spa: 'منتجع الشعر في باريس',
+    client_care: 'خدمة العملاء', track_your_order: 'تتبع طلبك', complimentary_shipping: 'الشحن المجاني', returns: 'الإرجاع والاستبدال',
+    whatsapp: 'واتساب', email_label: 'البريد الإلكتروني', instagram: 'إنستغرام',
+    contact_whatsapp: 'تواصل معنا عبر واتساب', follow_instagram: 'تابعنا على إنستغرام',
+    copyright: '© 2026 René Furterer Paris. جميع الحقوق محفوظة.',
+    wishlist: 'قائمة رغباتك', add_all_bag: 'أضف الكل إلى الحقيبة', your_bag: 'حقيبتك', subtotal: 'المجموع الفرعي', checkout: 'المتابعة للدفع',
+    welcome_back: 'مرحباً بعودتك', sign_in: 'تسجيل الدخول', create_account: 'إنشاء حساب', full_name: 'الاسم الكامل', email_address: 'عنوان البريد الإلكتروني', password: 'كلمة المرور',
+  }
+};
+
+const PRODUCT_TRANSLATIONS = {
+  en: {},
+  fr: {
+    'forticea-shampoo': ['Shampooing fortifiant Forticea', 'Extrait de guarana & sphères d’huiles essentielles'],
+    'triphasic-serum': ['Triphasic Progressif', 'Traitement botanique concentré du cuir chevelu'],
+    'karite-hydra': ['Masque Hydra Karité', 'Hydratation intense au beurre de karité'],
+    'okara-conditioner': ['Après-shampooing couleur Okara', 'Soin éclat à la noisette d’oranger et protéine Okara'],
+    'curbicia-shampoo': ['Shampooing purifiant Curbicia', 'Extrait de pépins de courge pour équilibrer le cuir chevelu'],
+    'astera-fresh': ['Sérum apaisant Astera Fresh', 'Astéracées & menthe fraîche pour cuir chevelu sensible'],
+    'style-mist': ['Spray texture végétale', 'Volume naturel au jojoba & tenue souple'],
+    'absolue-keratine': ['Masque Absolue Kératine', 'Réparation végétale pour cheveux abîmés'],
+  },
+  ar: {
+    'forticea-shampoo': ['شامبو Forticea المقوي', 'بمستخلص الغوارانا وكريات الزيوت الأساسية'],
+    'triphasic-serum': ['Triphasic Progressive', 'علاج نباتي مركز لفروة الرأس'],
+    'karite-hydra': ['قناع Hydra بزبدة الشيا', 'ترطيب عميق بزبدة الشيا للشعر الجاف'],
+    'okara-conditioner': ['بلسم Okara للون الشعر', 'عناية مشرقة ببروتين Okara'],
+    'curbicia-shampoo': ['شامبو Curbicia المنقي', 'مستخلص بذور القرع لتوازن فروة الرأس'],
+    'astera-fresh': ['سيروم Astera Fresh المهدئ', 'نباتات النجوم والنعناع لفروة رأس حساسة'],
+    'style-mist': ['بخاخ النسيج النباتي', 'حجم طبيعي بخلاصة الجوجوبا وثبات مرن'],
+    'absolue-keratine': ['قناع Absolue Kératine', 'ترميم نباتي للشعر التالف'],
+  }
+};
+
+let currentLanguage = localStorage.getItem('rf_language') || 'en';
+
 function saveState() {
   localStorage.setItem('rf_wishlist', JSON.stringify([...wishlist]));
   localStorage.setItem('rf_cart', JSON.stringify([...cart.entries()]));
+}
+
+function setLanguage(language) {
+  if (!LANGUAGES[language]) language = 'en';
+  currentLanguage = language;
+  localStorage.setItem('rf_language', language);
+
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langLabel').textContent = LANGUAGES[language].code;
+  document.getElementById('langFlag').className = `lang-flag lang-flag--${LANGUAGES[language].flag}`;
+
+  document.querySelectorAll('.lang-option').forEach((option) => {
+    option.classList.toggle('is-active', option.dataset.lang === language);
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    const text = LANGUAGES[language][element.dataset.i18n];
+    if (text !== undefined) element.textContent = text;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((element) => {
+    const text = LANGUAGES[language][element.dataset.i18nHtml];
+    if (text !== undefined) element.innerHTML = text;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+    const text = LANGUAGES[language][element.dataset.i18nPlaceholder];
+    if (text !== undefined) element.placeholder = text;
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
+    const text = LANGUAGES[language][element.dataset.i18nAlt];
+    if (text !== undefined) element.alt = text;
+  });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
+    const text = LANGUAGES[language][element.dataset.i18nAriaLabel];
+    if (text !== undefined) element.setAttribute('aria-label', text);
+  });
+
+  updateSlide(currentSlide);
+  renderProducts();
+  updateWishlistUI();
+  updateCartUI();
+  updateAccountUI();
 }
 
 // Elements
@@ -151,9 +310,22 @@ document.addEventListener('click', (e) => {
 function updateSlide(index) {
   currentSlide = (index + SLIDES.length) % SLIDES.length;
   const slide = SLIDES[currentSlide];
-  document.getElementById('heroEyebrow').textContent = slide.eyebrow;
-  document.getElementById('heroTitle').innerHTML = slide.title;
-  document.getElementById('heroSubtitle').textContent = slide.subtitle;
+  const slideTranslations = {
+    fr: [
+      ['RENÉ FURTERER', 'Soins naturels<br />pour des <em>cheveux plus forts</em>', 'La puissance des plantes. La science des soins capillaires.'],
+      ['FORTICEA · GUARANA', 'Revitalisez les racines<br />avec la <em>puissance botanique</em>', 'Sphères d’huiles essentielles pour des cheveux plus résistants et plus denses.'],
+      ['TRIPHASIC · PARIS', 'Rituels purs<br />pour une <em>vitalité durable</em>', 'Extraits végétaux cliniquement éprouvés pour préserver la densité capillaire.'],
+    ],
+    ar: [
+      ['RENÉ FURTERER', 'عناية طبيعية<br />لـ <em>شعر أقوى</em>', 'قوة النباتات. علم العناية بالشعر.'],
+      ['FORTICEA · GUARANA', 'نشّط الجذور<br />بقوة <em>المكونات النباتية</em>', 'كرات من الزيوت الأساسية لشعر أكثر قوة ومظهر كثيف.'],
+      ['TRIPHASIC · PARIS', 'طقوس نقية<br />لـ <em>حيوية تدوم</em>', 'مستخلصات نباتية مثبتة سريرياً للحفاظ على كثافة الشعر.'],
+    ]
+  };
+  const localized = currentLanguage === 'en' ? null : slideTranslations[currentLanguage][currentSlide];
+  document.getElementById('heroEyebrow').textContent = localized ? localized[0] : slide.eyebrow;
+  document.getElementById('heroTitle').innerHTML = localized ? localized[1] : slide.title;
+  document.getElementById('heroSubtitle').textContent = localized ? localized[2] : slide.subtitle;
 
   document.querySelectorAll('.hero__num').forEach((btn, idx) => {
     btn.classList.toggle('is-active', idx === currentSlide);
@@ -216,17 +388,29 @@ function renderProducts() {
 
   if (filtered.length === 0) {
     productGrid.innerHTML =
-      '<p style="color: var(--text-muted); grid-column: 1 / -1;">No botanical products match your selection.</p>';
+      `<p style="color: var(--text-muted); grid-column: 1 / -1;">${currentLanguage === 'fr' ? 'Aucun produit botanique ne correspond à votre sélection.' : currentLanguage === 'ar' ? 'لا توجد منتجات نباتية تطابق اختيارك.' : 'No botanical products match your selection.'}</p>`;
     return;
   }
 
   productGrid.innerHTML = filtered
     .map((p) => {
       const wished = wishlist.has(p.id);
+      const localizedProduct = PRODUCT_TRANSLATIONS[currentLanguage]?.[p.id];
+      const productName = localizedProduct?.[0] || p.name;
+      const productSubtitle = localizedProduct?.[1] || p.subtitle;
+      const categoryKey = {
+        'Shampoos': 'shampoos',
+        'Conditioners': 'conditioners',
+        'Treatments': 'treatments',
+        'Masks & Care': 'masks_care',
+        'Styling': 'styling',
+      }[p.category];
+      const productCategory = categoryKey ? LANGUAGES[currentLanguage][categoryKey] : p.category;
+      const addText = currentLanguage === 'fr' ? 'Ajouter au panier' : currentLanguage === 'ar' ? 'أضف إلى الحقيبة' : 'Add to Bag';
       return `
       <article class="product-card">
         <div class="product-card__top">
-          <span class="product-card__tag">${p.category}</span>
+          <span class="product-card__tag">${productCategory}</span>
           <button class="product-card__wish ${wished ? 'is-wished' : ''}" data-wish="${p.id}" aria-label="Toggle wishlist">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="${wished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6">
               <path d="M12 20.5s-7.5-4.7-9.2-9C1.5 8.1 3.7 4.5 7.3 4.5c2 0 3.6 1 4.7 2.5 1.1-1.5 2.7-2.5 4.7-2.5 3.6 0 5.8 3.6 4.5 7-1.7 4.3-9.2 9-9.2 9z" />
@@ -240,7 +424,7 @@ function renderProducts() {
         <div class="product-card__visual">
   <img
     src="${p.image}"
-    alt="${p.name}"
+    alt="${productName}"
     class="bottle-svg"
     loading="lazy"
   />
@@ -249,11 +433,11 @@ function renderProducts() {
 
 
 
-        <h3 class="product-card__name">${p.name}</h3>
-        <p class="product-card__sub">${p.subtitle}</p>
+        <h3 class="product-card__name">${productName}</h3>
+        <p class="product-card__sub">${productSubtitle}</p>
         <div class="product-card__footer">
-          <span class="product-card__price">$${p.price}.00</span>
-          <button class="add-btn" data-add="${p.id}">Add to Bag</button>
+          <span class="product-card__price">${formatMad(p.price)}</span>
+          <button class="add-btn" data-add="${p.id}">${addText}</button>
         </div>
       </article>
     `;
@@ -270,10 +454,7 @@ filterPills.addEventListener('click', (e) => {
   activeFilter = pill.dataset.filter;
   document.querySelectorAll('.filter-pill').forEach((el) => el.classList.remove('is-active'));
   pill.classList.add('is-active');
-  updateWishlistUI();
-updateCartUI();
-updateAccountUI();
-renderProducts();
+  setLanguage(currentLanguage);
 });
 
 document.querySelectorAll('.mega-dropdown__link').forEach((link) => {
@@ -283,19 +464,13 @@ document.querySelectorAll('.mega-dropdown__link').forEach((link) => {
       el.classList.toggle('is-active', el.dataset.filter === activeFilter);
     });
     setDropdown(false);
-    updateWishlistUI();
-updateCartUI();
-updateAccountUI();
-renderProducts();
+    setLanguage(currentLanguage);
   });
 });
 
 searchInput.addEventListener('input', (e) => {
   searchQuery = e.target.value;
-  updateWishlistUI();
-updateCartUI();
-updateAccountUI();
-renderProducts();
+  setLanguage(currentLanguage);
 });
 
 const wishlistDrawer = document.getElementById('wishlistDrawer');
@@ -338,10 +513,10 @@ renderProducts();
     updateCartUI();
 
     addBtn.classList.add('is-added');
-    addBtn.textContent = 'Added ✓';
+    addBtn.textContent = currentLanguage === 'fr' ? 'Ajouté ✓' : currentLanguage === 'ar' ? 'تمت الإضافة ✓' : 'Added ✓';
     setTimeout(() => {
       addBtn.classList.remove('is-added');
-      addBtn.textContent = 'Add to Bag';
+      addBtn.textContent = currentLanguage === 'fr' ? 'Ajouter au panier' : currentLanguage === 'ar' ? 'أضف إلى الحقيبة' : 'Add to Bag';
     }, 900);
 
     openCart();
@@ -355,7 +530,7 @@ function updateWishlistUI() {
 
   if (wishlist.size === 0) {
     wishlistItemsEl.innerHTML =
-      '<p style="color: var(--text-muted); font-size: 13.5px;">No saved rituals yet. Tap the heart icon on any product.</p>';
+      `<p style="color: var(--text-muted); font-size: 13.5px;">${currentLanguage === 'fr' ? 'Aucun rituel enregistré. Touchez le cœur sur un produit.' : currentLanguage === 'ar' ? 'لا توجد منتجات محفوظة. اضغط أيقونة القلب على أي منتج.' : 'No saved rituals yet. Tap the heart icon on any product.'}</p>`;
     return;
   }
 
@@ -367,7 +542,7 @@ function updateWishlistUI() {
       <div class="cart-item">
         <div>
           <div class="cart-item__title">${p.name}</div>
-          <div class="cart-item__price">$${p.price}.00</div>
+          <div class="cart-item__price">${formatMad(p.price)}</div>
         </div>
         <div class="wish-actions">
           <button class="add-btn" data-wish-add="${p.id}" style="padding: 5px 10px; font-size: 11px;">Add</button>
@@ -423,7 +598,7 @@ function updateCartUI() {
       <div class="cart-item">
         <div>
           <div class="cart-item__title">${product.name}</div>
-          <div class="cart-item__price">$${product.price}.00</div>
+          <div class="cart-item__price">${formatMad(product.price)}</div>
         </div>
         <div class="cart-item__qty">
           <button data-qty-dec="${id}" aria-label="Decrease">−</button>
@@ -438,21 +613,32 @@ function updateCartUI() {
   const accBagStat = document.getElementById('accBagStat');
   if (accBagStat) accBagStat.textContent = String(totalQty);
 
-  cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+  cartSubtotalEl.textContent = formatMad(subtotal);
   cartItemsEl.innerHTML = rows.length
     ? rows.join('')
-    : '<p style="color: var(--text-muted); font-size: 13.5px;">Your bag is currently empty.</p>';
+    : `<p style="color: var(--text-muted); font-size: 13.5px;">${currentLanguage === 'fr' ? 'Votre panier est actuellement vide.' : currentLanguage === 'ar' ? 'حقيبتك فارغة حالياً.' : 'Your bag is currently empty.'}</p>`;
 
   const shippingText = document.getElementById('shippingText');
   const shippingFill = document.getElementById('shippingFill');
   if (shippingText && shippingFill) {
-    const remaining = Math.max(0, 50 - subtotal);
-    const pct = Math.min(100, (subtotal / 50) * 100);
+    const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD_USD - subtotal);
+    const pct = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD_USD) * 100);
     shippingFill.style.width = `${pct}%`;
-    shippingText.textContent =
-      remaining === 0
-        ? 'You unlocked complimentary delivery!'
-        : `Add $${remaining.toFixed(2)} more for complimentary delivery`;
+    if (remaining === 0) {
+      shippingText.textContent =
+        currentLanguage === 'fr'
+          ? 'Vous avez débloqué la livraison gratuite !'
+          : currentLanguage === 'ar'
+            ? 'لقد حصلت على التوصيل المجاني!'
+            : 'You unlocked complimentary delivery!';
+    } else {
+      shippingText.textContent =
+        currentLanguage === 'fr'
+          ? `Ajoutez ${formatMad(remaining)} pour obtenir la livraison gratuite`
+          : currentLanguage === 'ar'
+            ? `أضف ${formatMad(remaining)} للحصول على التوصيل المجاني`
+            : `Add ${formatMad(remaining)} more for complimentary delivery`;
+    }
   }
 }
 
@@ -539,7 +725,7 @@ function updateAccountUI() {
       ? userOrders
           .map(
             (o) =>
-              `<div class="account-order-row"><span>Order #${o.id} · ${o.items} items</span><strong style="color: var(--gold-light);">$${o.total.toFixed(2)}</strong></div>`
+              `<div class="account-order-row"><span>Order #${o.id} · ${o.items} items</span><strong style="color: var(--gold-light);">${formatMad(o.total)}</strong></div>`
           )
           .join('')
       : '<p style="font-size: 12px; color: var(--text-muted); text-align: center;">No orders placed yet.</p>';
@@ -644,9 +830,29 @@ document.getElementById('checkoutBtn').addEventListener('click', () => {
   }, 1800);
 });
 
-document.getElementById('langToggle').addEventListener('click', () => {
-  const label = document.getElementById('langLabel');
-  label.textContent = label.textContent === 'EN' ? 'FR' : 'EN';
+const langToggle = document.getElementById('langToggle');
+const langMenu = document.getElementById('langMenu');
+const langSwitcher = document.getElementById('langSwitcher');
+
+langToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = langMenu.classList.toggle('is-visible');
+  langToggle.setAttribute('aria-expanded', String(open));
+});
+
+langMenu.addEventListener('click', (e) => {
+  const option = e.target.closest('[data-lang]');
+  if (!option) return;
+  setLanguage(option.dataset.lang);
+  langMenu.classList.remove('is-visible');
+  langToggle.setAttribute('aria-expanded', 'false');
+});
+
+document.addEventListener('click', (e) => {
+  if (!langSwitcher.contains(e.target)) {
+    langMenu.classList.remove('is-visible');
+    langToggle.setAttribute('aria-expanded', 'false');
+  }
 });
 
 // Put your Formspree endpoint (e.g. 'https://formspree.io/f/xxxxxxx') to receive real emails in your inbox
@@ -703,7 +909,4 @@ if (subscribeForm) {
   });
 }
 
-updateWishlistUI();
-updateCartUI();
-updateAccountUI();
-renderProducts();
+setLanguage(currentLanguage);

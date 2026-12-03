@@ -133,6 +133,105 @@ ul {
   color: var(--gold-light);
 }
 
+.lang-switcher {
+  position: relative;
+}
+
+.lang-flag {
+  position: relative;
+  display: inline-block;
+  width: 19px;
+  height: 13px;
+  flex: 0 0 19px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.lang-flag--en {
+  background:
+    linear-gradient(32deg, transparent 41%, #fff 41%, #fff 47%, #c8102e 47%, #c8102e 53%, #fff 53%, #fff 59%, transparent 59%),
+    linear-gradient(-32deg, transparent 41%, #fff 41%, #fff 47%, #c8102e 47%, #c8102e 53%, #fff 53%, #fff 59%, transparent 59%),
+    linear-gradient(90deg, transparent 39%, #fff 39%, #fff 61%, transparent 61%),
+    linear-gradient(transparent 32%, #fff 32%, #fff 68%, transparent 68%),
+    linear-gradient(90deg, transparent 45%, #c8102e 45%, #c8102e 55%, transparent 55%),
+    linear-gradient(transparent 41%, #c8102e 41%, #c8102e 59%, transparent 59%),
+    #012169;
+}
+
+.lang-flag--fr {
+  background: linear-gradient(90deg, #002395 0 33.33%, #fff 33.33% 66.66%, #ed2939 66.66%);
+}
+
+.lang-flag--ar {
+  background: #c1272d;
+}
+
+.lang-flag--ar::after {
+  content: '';
+  position: absolute;
+  inset: 3px 5px;
+  background: #006233;
+  clip-path: polygon(50% 0%, 61% 36%, 100% 36%, 69% 59%, 81% 100%, 50% 74%, 19% 100%, 31% 59%, 0% 36%, 39% 36%);
+}
+
+.lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  min-width: 170px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(9, 28, 16, 0.98);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: 180ms ease;
+  z-index: 100;
+}
+
+.lang-menu.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.lang-option {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  text-align: left;
+  font-size: 12.5px;
+}
+
+.lang-option small {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.lang-option:hover,
+.lang-option.is-active {
+  background: rgba(198, 167, 99, 0.12);
+  color: var(--gold-light);
+}
+
+html[dir='rtl'] .lang-menu {
+  right: auto;
+  left: 0;
+}
+
+html[dir='rtl'] .lang-option {
+  text-align: right;
+}
+
 /* ================= HEADER WRAPPER ================= */
 .site-header {
   position: sticky;
