@@ -1634,14 +1634,63 @@ html[dir='rtl'] .lang-option {
   .top-bar__left .top-bar__item:last-child {
     display: none;
   }
+  .glass-nav {
+    padding: 12px 14px;
+  }
   .nav-top {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
   }
   .search-box {
     display: none;
   }
   .brand-logo {
     justify-self: start;
+    min-width: 0;
+    gap: 6px;
+  }
+  .brand-emblem {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    gap: 3px;
+    padding: 5px;
+  }
+  .brand-emblem span {
+    width: 6px;
+    height: 6px;
+  }
+  .brand-text__top {
+    font-size: 8px;
+    letter-spacing: 0.28em;
+  }
+  .brand-text__main {
+    font-size: clamp(16px, 5vw, 20px);
+    letter-spacing: 0.11em;
+  }
+  .brand-text__sub {
+    font-size: 7px;
+    letter-spacing: 0.35em;
+  }
+  .nav-actions {
+    gap: 4px;
+  }
+  .icon-circle-btn {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+  }
+  .icon-circle-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  .badge-count {
+    top: -4px;
+    right: -4px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    font-size: 9px;
   }
   .nav-links {
     flex-wrap: wrap;
